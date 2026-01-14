@@ -1,0 +1,39 @@
+.dc_menu_drawer__shop-box{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #F2F7F8;
+    padding:16px;
+}
+
+.dc_menu-drawer__shop-label{
+    font-size:18px;
+    font-weight: 500;
+    margin:0px;
+    line-height: 120%;
+}
+
+.dc_menu-drawer__shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 8px;
+}
+
+.dc_menu-drawer__shop-item{
+    background-color:#fff;
+    border-radius:8px;
+    padding: 10px 8px;
+    text-decoration: none;
+    color:#3f3939;
+    width:100%;
+}
+
+.dc_menu-drawer_label{
+    margin:0px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 120%;
+    text-align: center;
+    text-decoration: none;
+}
