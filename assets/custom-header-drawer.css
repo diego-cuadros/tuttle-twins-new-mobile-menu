@@ -117,5 +117,5 @@
 }
 
 .dc_menw-drawer__social-icons:last-child {
-  padding-bottom: 30rem; /* Adds extra space at the bottom to ensure visibility */
+  padding-bottom: 5rem; /* Adds extra space at the bottom to ensure visibility */
 }

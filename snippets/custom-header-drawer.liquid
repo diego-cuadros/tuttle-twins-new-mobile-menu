@@ -100,7 +100,7 @@
             {%- endcase -%}
             {%- assign second_to_last_index = forloop.length | minus: 1 %}
 
-            {%- if section.settings.use_custom_separator_line and and forloop.index == second_to_last_index -%}
+            {%- if section.settings.use_custom_separator_line and forloop.index == second_to_last_index -%}
               <hr class="dc_menu-drawer_separator-line">
             {%- endif -%}
           {%- endfor -%}
