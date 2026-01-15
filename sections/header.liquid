@@ -467,6 +467,91 @@
   </script>
 {%- endif -%}
 
+<style>
+  .custom-mega-menu-container {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    z-index: 100;
+    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+
+    /* The Magic for Fading */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px); /* Starts slightly higher */
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    pointer-events: none; /* Prevents the invisible box from blocking clicks */
+  }
+
+  .custom-mega-menu-container.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); /* Slides down to its natural position */
+    pointer-events: auto; /* Re-enables interaction when visible */
+  }
+
+  /* DELETE OR COMMENT THIS OUT WHEN FINISHED */
+  .custom-mega-menu-container {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+  }
+</style>
+{%- if section.settings.mega_menu_trigger != blank -%}
+  <div id="custom-mega-menu" class="custom-mega-menu-container color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="mega-menu-content" style="padding: 4rem 0;">
+        <h3>{{ section.settings.mega_menu_trigger }} Special Menu</h3>
+        <p>This container appears because you hovered over "{{ section.settings.mega_menu_trigger }}".</p>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const triggerText = {{ section.settings.mega_menu_trigger | json }};
+    if (!triggerText) return;
+
+    const megaMenu = document.getElementById('custom-mega-menu');
+    // Find the menu link that matches your settings text
+    const menuLinks = document.querySelectorAll('.list-menu__item');
+    let targetLink = null;
+
+    menuLinks.forEach(link => {
+      if (link.textContent.trim().toLowerCase() === triggerText.toLowerCase()) {
+        targetLink = link;
+      }
+    });
+
+    if (targetLink && megaMenu) {
+      let timeout;
+
+      const showMenu = () => {
+        clearTimeout(timeout);
+        megaMenu.classList.add('is-active');
+      };
+
+      const hideMenu = () => {
+        timeout = setTimeout(() => {
+          megaMenu.classList.remove('is-active');
+        }, 100); // Small delay to allow moving mouse between link and menu
+      };
+
+      // Hover listeners for the Nav Link
+      targetLink.addEventListener('mouseenter', showMenu);
+      targetLink.addEventListener('mouseleave', hideMenu);
+
+      // Hover listeners for the Mega Menu itself
+      megaMenu.addEventListener('mouseenter', showMenu);
+      megaMenu.addEventListener('mouseleave', hideMenu);
+    }
+  });
+</script>
+
 {% schema %}
 {
   "name": "t:sections.header.name",
@@ -662,6 +747,16 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Custom mega menu made by BOTTOMLESS"
+    },
+    {
+      "type": "text",
+      "id": "mega_menu_trigger",
+      "label": "Link text to trigger the mega menu",
+      "info": "Enter exactly the same text as the menu link i.e. Book Club"
     },
     {
       "type": "header",
