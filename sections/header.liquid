@@ -1,6 +1,8 @@
 <link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'custom-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+
 <link
   rel="stylesheet"
   href="{{ 'component-cart-notification.css' | asset_url }}"
@@ -467,45 +469,129 @@
   </script>
 {%- endif -%}
 
-<style>
-  .custom-mega-menu-container {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    background-color: #ffffff;
-    z-index: 100;
-    border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-
-    /* The Magic for Fading */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px); /* Starts slightly higher */
-    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
-    pointer-events: none; /* Prevents the invisible box from blocking clicks */
-  }
-
-  .custom-mega-menu-container.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0); /* Slides down to its natural position */
-    pointer-events: auto; /* Re-enables interaction when visible */
-  }
-
-  /* DELETE OR COMMENT THIS OUT WHEN FINISHED */
-  .custom-mega-menu-container {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateY(0) !important;
-    display: block !important;
-  }
-</style>
 {%- if section.settings.mega_menu_trigger != blank -%}
-  <div id="custom-mega-menu" class="custom-mega-menu-container color-{{ section.settings.color_scheme }} gradient">
+  <div id="dc_mega-menu" class="dc_mega-menu-container">
     <div class="page-width">
-      <div class="mega-menu-content" style="padding: 4rem 0;">
-        <h3>{{ section.settings.mega_menu_trigger }} Special Menu</h3>
-        <p>This container appears because you hovered over "{{ section.settings.mega_menu_trigger }}".</p>
+      <div class="dc_mega-menu-content" style="padding: 4rem 0; color:black;">
+        <div class="dc_mega-menu-option__left">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'shop_grid' -%}
+                <div class="dc_mega_menu_shop-box">
+                  <p class="dc_mega-menu__shop-label">Shop</p>
+                  <div class="dc_mega-menu__shop-grid">
+                    <a href="#" class="dc_mega-menu__shop-item">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_48102245.jpg?v=1768419306"
+                        loading="lazy"
+                      >
+                      <div class="dc_mega-menu__label-container">
+                        <p class="dc_mega-menu__label">label</p>
+                      </div>
+                    </a>
+                    <a href="#" class="dc_mega-menu__shop-item">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame.jpg?v=1768419306"
+                        loading="lazy"
+                      >
+                      <div class="dc_mega-menu__label-container">
+                        <p class="dc_mega-menu__label">label</p>
+                      </div>
+                    </a>
+                    <a href="#" class="dc_mega-menu__shop-item">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_2.jpg?v=1768419306"
+                        loading="lazy"
+                      >
+                      <div class="dc_mega-menu__label-container">
+                        <p class="dc_mega-menu__label">label</p>
+                      </div>
+                    </a>
+                    <a href="#" class="dc_mega-menu__shop-item">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_1.jpg?v=1768419305"
+                        loading="lazy"
+                      >
+                      <div class="dc_mega-menu__label-container">
+                        <p class="dc_mega-menu__label">label</p>
+                      </div>
+                    </a>
+                    <a href="#" class="dc_mega-menu__small-option">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Vector.png?v=1768420686"
+                        alt=""
+                        width="24"
+                        height="24"
+                      >
+                      Label
+                    </a>
+                    <a href="#" class="dc_mega-menu__small-option">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Vector.png?v=1768420686"
+                        alt=""
+                        width="24"
+                        height="24"
+                      >
+                      Label
+                    </a>
+                  </div>
+                  <a href="#" class="dc_mega-menu__shop-all-btn button button--medium button--primary">Shop All</a>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        <!-- ----------------------------- right container here ---------------------------------------- -->
+        <div class="dc_mega-menu-option__right">
+          <div class="dc_mega-menu__featured-products">
+            <p class="dc_mega-menu__shop-label">Best Selling Bundles</p>
+            <div class="dc_featured_products-box">
+              <div class="dc_featured_products-card">
+                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+              <div class="dc_featured_products-card">
+                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+              <div class="dc_featured_products-card">
+                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+            </div>
+          </div>
+          <div class="dc_mega-menu__featured-products">
+            <p class="dc_mega-menu__shop-label">Best Selling Bundles</p>
+            <div class="dc_featured_products-box">
+              <div class="dc_featured_products-card">
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
+                  alt=""
+                >
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+              <div class="dc_featured_products-card">
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
+                  alt=""
+                >
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+              <div class="dc_featured_products-card">
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
+                  alt=""
+                >
+                <p class="dc_mega-menu__product-label">label</p>
+                <div class="dc_mega-menu__see-detail">See Detail</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

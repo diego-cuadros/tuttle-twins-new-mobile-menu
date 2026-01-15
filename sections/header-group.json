@@ -126,6 +126,7 @@
         "margin_bottom": 0,
         "padding_top": 4,
         "padding_bottom": 0,
+        "mega_menu_trigger": "Academy",
         "use_custom_mobile_menu_bottomless": true,
         "use_custom_separator_line": true
       }
