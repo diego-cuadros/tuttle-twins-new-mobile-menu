@@ -66,13 +66,13 @@
         "custom_menu_pDeFPy": {
           "type": "custom_menu",
           "settings": {
-            "menu": "bottomless-mobile-menu-1"
+            "bottomless_menu": "bottomless-mobile-menu-1"
           }
         },
         "custom_menu_WMMepC": {
           "type": "custom_menu",
           "settings": {
-            "menu": "bottomless-menu-2"
+            "bottomless_menu": "bottomless-menu-2"
           }
         }
       },
