@@ -33,7 +33,7 @@
     pointer-events: auto; 
   }
 
-  /* DELETE OR COMMENT THIS OUT WHEN FINISHED 
+  /* DELETE OR COMMENT THIS OUT WHEN FINISHED
   .dc_mega-menu-container {
     opacity: 1 !important;
     visibility: visible !important;
@@ -120,6 +120,10 @@
   .dc_mega-menu__shop-all-btn {
     color:#fff !important;
     width:40%;
+  }
+
+  .dc_mega-menu__shop-all-btn:hover{
+    color:#DA5846 !important;
   }
 
   @media only screen and (max-width:957px){
