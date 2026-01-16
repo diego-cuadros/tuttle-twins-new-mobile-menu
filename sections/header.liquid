@@ -470,7 +470,11 @@
 {%- endif -%}
 
 {%- if section.settings.mega_menu_trigger != blank -%}
-  <div id="dc_mega-menu" class="dc_mega-menu-container">
+  <div
+    id="dc_mega-menu"
+    class="dc_mega-menu-container"
+    style="background-color:{{ section.settings.mmenu_background_color }};"
+  >
     <div class="page-width">
       <div class="dc_mega-menu-content">
         <div class="dc_mega-menu-option__left">
@@ -560,26 +564,28 @@
                           assign mmenu_link_key = 'mmenu_best_selling_link_' | append: j
                           assign mmenu_link = block.settings[mmenu_link_key]
                         %}
-                        <a href="{{ mmenu_link }}" class="dc_featured_products-card">
-                          <img
-                            src="{{ mmenu_image | image_url: width: 800 }}"
-                            loading="lazy"
-                            width="{{ mmenu_image.width }}"
-                            height="{{ mmenu_image.height }}"
-                            alt="{{ mmenu_image.alt | escape }}"
-                          >
-                          <p class="dc_mega-menu__product-label">{{ mmenu_label }}</p>
-                          <div class="dc_mega-menu__see-detail">
+                        {% if mmenu_image != blank or mmenu_label != blank %}
+                          <a href="{{ mmenu_link }}" class="dc_featured_products-card">
                             <img
-                              src="{{ block.settings.mmenu_icon_for_details | image_url: width: 40 }}"
+                              src="{{ mmenu_image | image_url: width: 800 }}"
                               loading="lazy"
                               width="{{ mmenu_image.width }}"
                               height="{{ mmenu_image.height }}"
                               alt="{{ mmenu_image.alt | escape }}"
                             >
-                            {{ block.settings.mmenu_label_for_cta }}
-                          </div>
-                        </a>
+                            <p class="dc_mega-menu__product-label">{{ mmenu_label }}</p>
+                            <div class="dc_mega-menu__see-detail">
+                              <img
+                                src="{{ block.settings.mmenu_icon_for_details | image_url: width: 40 }}"
+                                loading="lazy"
+                                width="{{ mmenu_image.width }}"
+                                height="{{ mmenu_image.height }}"
+                                alt="{{ mmenu_image.alt | escape }}"
+                              >
+                              {{ block.settings.mmenu_label_for_cta }}
+                            </div>
+                          </a>
+                        {% endif %}
                       {% endfor %}
                     </div>
                   {% endfor %}
@@ -849,6 +855,12 @@
       "label": "Use the custom mobile menu by bottomless",
       "info": "This will override the existing mobile menu",
       "default": true
+    },
+    {
+      "type": "color",
+      "id": "mmenu_background_color",
+      "label": "Select a background color for the mega menu",
+      "default": "#F2F7F8"
     },
     {
       "type": "checkbox",

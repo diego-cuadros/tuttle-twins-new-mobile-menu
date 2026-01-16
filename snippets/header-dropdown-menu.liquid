@@ -99,7 +99,7 @@
             {%- assign current_link_title = link.title | downcase | strip -%}
 
             {%- if current_link_title == trigger_name and trigger_name != blank -%}
-              <span class="svg-wrapper">
+              <span class="dc_svg-wrapper">
                 {{- 'icon-caret.svg' | inline_asset_content -}}
               </span>
             {%- endif -%}

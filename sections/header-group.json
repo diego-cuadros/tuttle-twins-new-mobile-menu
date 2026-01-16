@@ -63,6 +63,63 @@
     "header": {
       "type": "header",
       "blocks": {
+        "right_column_mmenu_TWwk7L": {
+          "type": "right_column_mmenu",
+          "settings": {
+            "mega_menu_heading_1": "Best Selling Budnles",
+            "mmenu_icon_for_details": "shopify://shop_images/Frame_7.png",
+            "mmenu_label_for_cta": "Details",
+            "mmenu_best_selling_image_1": "shopify://shop_images/Frame_3.jpg",
+            "mmenu_best_selling_label_1": "Family Starter Pack",
+            "mmenu_best_selling_link_1": "",
+            "mmenu_best_selling_image_2": "shopify://shop_images/Frame_7.jpg",
+            "mmenu_best_selling_label_2": "Combo Pack",
+            "mmenu_best_selling_link_2": "",
+            "mmenu_best_selling_image_3": "shopify://shop_images/Frame_8.jpg",
+            "mmenu_best_selling_label_3": "Mega Bundle",
+            "mmenu_best_selling_link_3": "",
+            "mmenu_best_selling_label_4": "",
+            "mmenu_best_selling_link_4": "",
+            "mega_menu_heading_2": "Best Selling Budnles",
+            "mmenu_best_selling_image_5": "shopify://shop_images/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png",
+            "mmenu_best_selling_label_5": "Miraculous Pencil",
+            "mmenu_best_selling_link_5": "",
+            "mmenu_best_selling_image_6": "shopify://shop_images/Frame_5.jpg",
+            "mmenu_best_selling_label_6": "The Law",
+            "mmenu_best_selling_link_6": "",
+            "mmenu_best_selling_image_7": "shopify://shop_images/Frame_6.jpg",
+            "mmenu_best_selling_label_7": "Creature From Jekyll Island",
+            "mmenu_best_selling_link_7": "",
+            "mmenu_best_selling_label_8": "",
+            "mmenu_best_selling_link_8": ""
+          }
+        },
+        "left_mega_menu_desktop_q8CgD8": {
+          "type": "left_mega_menu_desktop",
+          "settings": {
+            "mega_menu_heading": "Shop",
+            "featured_link_1": "",
+            "featured_link_image_1": "shopify://shop_images/Frame_48102245.jpg",
+            "featured_link_label_1": "",
+            "featured_link_2": "",
+            "featured_link_image_2": "shopify://shop_images/Frame_1.jpg",
+            "featured_link_label_2": "",
+            "featured_link_3": "",
+            "featured_link_image_3": "shopify://shop_images/Frame.jpg",
+            "featured_link_label_3": "",
+            "featured_link_4": "",
+            "featured_link_image_4": "shopify://shop_images/Frame_2.jpg",
+            "featured_link_label_4": "",
+            "extra_link_1": "",
+            "extra_link_image_1": "shopify://shop_images/Vector.png",
+            "extra_link_label_1": "Compare Bundles",
+            "extra_link_2": "",
+            "extra_link_image_2": "shopify://shop_images/Frame_4.png",
+            "extra_link_label_2": "Not Sure Where To Start?",
+            "cta_link": "shopify://collections/shop-all",
+            "cta_label": "Shop All"
+          }
+        },
         "shop_grid_k9NkEf": {
           "type": "shop_grid",
           "settings": {
@@ -107,6 +164,8 @@
         }
       },
       "block_order": [
+        "right_column_mmenu_TWwk7L",
+        "left_mega_menu_desktop_q8CgD8",
         "shop_grid_k9NkEf",
         "custom_menu_pDeFPy",
         "custom_menu_WMMepC"
@@ -126,7 +185,7 @@
         "margin_bottom": 0,
         "padding_top": 4,
         "padding_bottom": 0,
-        "mega_menu_trigger": "Academy",
+        "mega_menu_trigger": "Bundle Builder",
         "use_custom_mobile_menu_bottomless": true,
         "use_custom_separator_line": true
       }

@@ -1,3 +1,9 @@
+@media only screen and (max-width:768px){
+  .dc_mega-menu-container{  
+    display: none;
+  }
+}
+
 .dc_mega-menu-container a{
     text-decoration: none;
     color: #3f3939;
@@ -156,6 +162,7 @@
   }
 
   .dc_mega-menu__see-detail{
+    margin-top: auto;
     align-items: center;
     color:#05AED8;
     display: flex;
@@ -169,5 +176,7 @@
   }
 
   .dc_svg-wrapper{
+    width: 10px;
     margin-left:5px;
+    margin-bottom:2px;
   }
