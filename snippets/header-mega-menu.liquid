@@ -86,6 +86,14 @@
             >
               {{- link.title | escape -}}
             </span>
+            {%- assign trigger_name = mega_menu_trigger | downcase | strip -%}
+            {%- assign current_link_title = link.title | downcase | strip -%}
+
+            {%- if current_link_title == trigger_name and trigger_name != blank -%}
+              <span class="dc_svg-wrapper">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            {%- endif -%}
           </a>
         {%- endif -%}
       </li>

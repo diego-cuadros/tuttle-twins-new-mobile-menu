@@ -182,9 +182,9 @@
   {%- liquid
     if section.settings.menu != blank
       if section.settings.menu_type_desktop == 'dropdown'
-        render 'header-dropdown-menu'
+        render 'header-dropdown-menu', mega_menu_trigger: section.settings.mega_menu_trigger
       elsif section.settings.menu_type_desktop != 'drawer'
-        render 'header-mega-menu'
+        render 'header-mega-menu', mega_menu_trigger: section.settings.mega_menu_trigger
       endif
     endif
   %}
@@ -472,126 +472,121 @@
 {%- if section.settings.mega_menu_trigger != blank -%}
   <div id="dc_mega-menu" class="dc_mega-menu-container">
     <div class="page-width">
-      <div class="dc_mega-menu-content" style="padding: 4rem 0; color:black;">
+      <div class="dc_mega-menu-content">
         <div class="dc_mega-menu-option__left">
           {%- for block in section.blocks -%}
             {%- case block.type -%}
-              {%- when 'shop_grid' -%}
+              {%- when 'left_mega_menu_desktop' -%}
                 <div class="dc_mega_menu_shop-box">
-                  <p class="dc_mega-menu__shop-label">Shop</p>
+                  <p class="dc_mega-menu__shop-label">{{ block.settings.mega_menu_heading }}</p>
                   <div class="dc_mega-menu__shop-grid">
-                    <a href="#" class="dc_mega-menu__shop-item">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_48102245.jpg?v=1768419306"
-                        loading="lazy"
-                      >
-                      <div class="dc_mega-menu__label-container">
-                        <p class="dc_mega-menu__label">label</p>
-                      </div>
-                    </a>
-                    <a href="#" class="dc_mega-menu__shop-item">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame.jpg?v=1768419306"
-                        loading="lazy"
-                      >
-                      <div class="dc_mega-menu__label-container">
-                        <p class="dc_mega-menu__label">label</p>
-                      </div>
-                    </a>
-                    <a href="#" class="dc_mega-menu__shop-item">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_2.jpg?v=1768419306"
-                        loading="lazy"
-                      >
-                      <div class="dc_mega-menu__label-container">
-                        <p class="dc_mega-menu__label">label</p>
-                      </div>
-                    </a>
-                    <a href="#" class="dc_mega-menu__shop-item">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_1.jpg?v=1768419305"
-                        loading="lazy"
-                      >
-                      <div class="dc_mega-menu__label-container">
-                        <p class="dc_mega-menu__label">label</p>
-                      </div>
-                    </a>
-                    <a href="#" class="dc_mega-menu__small-option">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Vector.png?v=1768420686"
-                        alt=""
-                        width="24"
-                        height="24"
-                      >
-                      Label
-                    </a>
-                    <a href="#" class="dc_mega-menu__small-option">
-                      <img
-                        src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Vector.png?v=1768420686"
-                        alt=""
-                        width="24"
-                        height="24"
-                      >
-                      Label
-                    </a>
+                    {% for i in (1..4) %}
+                      {% liquid
+                        assign item_link_key = 'featured_link_' | append: forloop.index
+                        assign item_image_key = 'featured_link_image_' | append: forloop.index
+                        assign item_label_key = 'featured_link_label_' | append: forloop.index
+                        assign item_link = block.settings[item_link_key]
+                        assign item_image = block.settings[item_image_key]
+                        assign item_label = block.settings[item_label_key]
+                      %}
+                      <a href="{{ item_link }}" class="dc_mega-menu__shop-item">
+                        <img
+                          src="{{ item_image | image_url: width: 800 }}"
+                          loading="lazy"
+                          width="{{ item_image.width }}"
+                          height="{{ item_image.height }}"
+                          alt="{{ item_image.alt | escape }}"
+                        >
+                        <div class="dc_mega-menu__label-container">
+                          <p class="dc_mega-menu__label">{{ item_label }}</p>
+                        </div>
+                      </a>
+                    {% endfor %}
+
+                    {% for i in (1..2) %}
+                      {% liquid
+                        assign extra_link_key = 'extra_link_' | append: forloop.index
+                        assign extra_link_label_key = 'extra_link_label_' | append: forloop.index
+                        assign extra_link_image_key = 'extra_link_image_' | append: forloop.index
+
+                        assign extra_link = block.settings[extra_link_key]
+                        assign extra_link_label = block.settings[extra_link_label_key]
+                        assign extra_link_image = block.settings[extra_link_image_key]
+                      %}
+                      <a href="{{ extra_link }}" class="dc_mega-menu__small-option">
+                        <img
+                          src="{{ extra_link_image | image_url: width: 50 }}"
+                          loading="lazy"
+                          width="{{ extra_link_image.width }}"
+                          height="{{ extra_link_image.height }}"
+                          alt="{{ extra_link_image.alt | escape }}"
+                        >
+                        {{ extra_link_label }}
+                      </a>
+                    {% endfor %}
                   </div>
-                  <a href="#" class="dc_mega-menu__shop-all-btn button button--medium button--primary">Shop All</a>
+                  <a href="{{ block.settings.cta_link }}" class="dc_mega-menu__shop-all-btn button button--medium ">
+                    {{- block.settings.cta_label -}}
+                  </a>
                 </div>
             {%- endcase -%}
           {%- endfor -%}
         </div>
         <!-- ----------------------------- right container here ---------------------------------------- -->
-        <div class="dc_mega-menu-option__right">
-          <div class="dc_mega-menu__featured-products">
-            <p class="dc_mega-menu__shop-label">Best Selling Bundles</p>
-            <div class="dc_featured_products-box">
-              <div class="dc_featured_products-card">
-                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'right_column_mmenu' %}
+              <div class="dc_mega-menu-option__right">
+                <div class="dc_mega-menu__featured-products">
+                  {% for i in (1..2) %}
+                    {% liquid
+                      assign mega_menu_heading_key = 'mega_menu_heading_' | append: i
+                      assign mega_menu_heading = block.settings[mega_menu_heading_key]
+
+                      assign start_index = i | minus: 1 | times: 4 | plus: 1
+                      assign end_index = i | times: 4
+                    %}
+
+                    <p class="dc_mega-menu__shop-label">{{ mega_menu_heading }}</p>
+                    <div class="dc_featured_products-box">
+                      {% for j in (start_index..end_index) %}
+                        {% liquid
+                          assign mmenu_image_key = 'mmenu_best_selling_image_' | append: j
+                          assign mmenu_image = block.settings[mmenu_image_key]
+
+                          assign mmenu_label_key = 'mmenu_best_selling_label_' | append: j
+                          assign mmenu_label = block.settings[mmenu_label_key]
+
+                          assign mmenu_link_key = 'mmenu_best_selling_link_' | append: j
+                          assign mmenu_link = block.settings[mmenu_link_key]
+                        %}
+                        <a href="{{ mmenu_link }}" class="dc_featured_products-card">
+                          <img
+                            src="{{ mmenu_image | image_url: width: 800 }}"
+                            loading="lazy"
+                            width="{{ mmenu_image.width }}"
+                            height="{{ mmenu_image.height }}"
+                            alt="{{ mmenu_image.alt | escape }}"
+                          >
+                          <p class="dc_mega-menu__product-label">{{ mmenu_label }}</p>
+                          <div class="dc_mega-menu__see-detail">
+                            <img
+                              src="{{ block.settings.mmenu_icon_for_details | image_url: width: 40 }}"
+                              loading="lazy"
+                              width="{{ mmenu_image.width }}"
+                              height="{{ mmenu_image.height }}"
+                              alt="{{ mmenu_image.alt | escape }}"
+                            >
+                            {{ block.settings.mmenu_label_for_cta }}
+                          </div>
+                        </a>
+                      {% endfor %}
+                    </div>
+                  {% endfor %}
+                </div>
               </div>
-              <div class="dc_featured_products-card">
-                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
-              </div>
-              <div class="dc_featured_products-card">
-                <img src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/Frame_3.jpg?v=1768512451" alt="">
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
-              </div>
-            </div>
-          </div>
-          <div class="dc_mega-menu__featured-products">
-            <p class="dc_mega-menu__shop-label">Best Selling Bundles</p>
-            <div class="dc_featured_products-box">
-              <div class="dc_featured_products-card">
-                <img
-                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
-                  alt=""
-                >
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
-              </div>
-              <div class="dc_featured_products-card">
-                <img
-                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
-                  alt=""
-                >
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
-              </div>
-              <div class="dc_featured_products-card">
-                <img
-                  src="https://cdn.shopify.com/s/files/1/0655/8951/0282/files/c47d9d70d4b0e6e5f1bfa89da822b288ae83fdae.png?v=1768514270"
-                  alt=""
-                >
-                <p class="dc_mega-menu__product-label">label</p>
-                <div class="dc_mega-menu__see-detail">See Detail</div>
-              </div>
-            </div>
-          </div>
-        </div>
+          {% endcase %}
+        {% endfor -%}
       </div>
     </div>
   </div>
@@ -602,7 +597,7 @@
     const triggerText = {{ section.settings.mega_menu_trigger | json }};
     if (!triggerText) return;
 
-    const megaMenu = document.getElementById('custom-mega-menu');
+    const megaMenu = document.getElementById('dc_mega-menu');
     // Find the menu link that matches your settings text
     const menuLinks = document.querySelectorAll('.list-menu__item');
     let targetLink = null;
@@ -642,7 +637,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 5,
   "settings": [
     {
       "type": "select",
@@ -1028,6 +1023,278 @@
           "type": "url",
           "id": "button_link",
           "label": "Button Link"
+        }
+      ]
+    },
+    {
+      "type": "left_mega_menu_desktop",
+      "name": "Left Mega Menu on Desktop",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "mega_menu_heading",
+          "label": "Enter a heading"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_1",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_link_image_1",
+          "label": "Select an image"
+        },
+        {
+          "type": "text",
+          "id": "featured_link_label_1",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_2",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_link_image_2",
+          "label": "Select an image"
+        },
+        {
+          "type": "text",
+          "id": "featured_link_label_2",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_3",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_link_image_3",
+          "label": "Select an image"
+        },
+        {
+          "type": "text",
+          "id": "featured_link_label_3",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_4",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_link_image_4",
+          "label": "Select an image"
+        },
+        {
+          "type": "text",
+          "id": "featured_link_label_4",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "header",
+          "content": "Extra buttons at the bottom of the grid"
+        },
+        {
+          "type": "url",
+          "id": "extra_link_1",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "extra_link_image_1",
+          "label": "Select an icon"
+        },
+        {
+          "type": "text",
+          "id": "extra_link_label_1",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "url",
+          "id": "extra_link_2",
+          "label": "Enter a link"
+        },
+        {
+          "type": "image_picker",
+          "id": "extra_link_image_2",
+          "label": "Select an icon"
+        },
+        {
+          "type": "text",
+          "id": "extra_link_label_2",
+          "label": "Enter a label for this link"
+        },
+        {
+          "type": "header",
+          "content": "CTA button"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Enter a link"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Enter a label for the button"
+        }
+      ]
+    },
+    {
+      "type": "right_column_mmenu",
+      "name": "Right Column Mega Menu",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "mega_menu_heading_1",
+          "label": "Enter a heading for your poduct collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_icon_for_details",
+          "label": "select an icon for details"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_label_for_cta",
+          "label": "Type a label for your cta's",
+          "default": "Details"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_1",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_1",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_1",
+          "label": "Enter link 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_2",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_2",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_2",
+          "label": "Enter link 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_3",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_3",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_3",
+          "label": "Enter link 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_4",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_4",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_4",
+          "label": "Enter link 4"
+        },
+        {
+          "type": "header",
+          "content": "Here starts the second row"
+        },
+        {
+          "type": "text",
+          "id": "mega_menu_heading_2",
+          "label": "Enter a heading for your poduct collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_5",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_5",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_5",
+          "label": "Enter link 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_6",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_6",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_6",
+          "label": "Enter link 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_7",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_7",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_7",
+          "label": "Enter link 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "mmenu_best_selling_image_8",
+          "label": "select an image"
+        },
+        {
+          "type": "text",
+          "id": "mmenu_best_selling_label_8",
+          "label": "Enter a text for your label"
+        },
+        {
+          "type": "url",
+          "id": "mmenu_best_selling_link_8",
+          "label": "Enter link 8"
         }
       ]
     }
